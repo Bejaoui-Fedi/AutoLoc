@@ -28,6 +28,15 @@ public class ContratController {
         return contratService.findAll();
     }
 
+    @GetMapping("/recherche-par-client")
+    @Operation(summary = "Lister les contrats d'un client par nom et prénom")
+    public List<Contrat> findByClientName(
+            @RequestParam String nom,
+            @RequestParam String prenom
+    ) {
+        return contratService.findByClientName(nom, prenom);
+    }
+
     @GetMapping("/{id}")
     @Operation(summary = "Consulter un contrat par son identifiant")
     @ApiResponses({

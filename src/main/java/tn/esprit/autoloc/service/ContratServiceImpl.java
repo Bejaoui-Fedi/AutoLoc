@@ -37,6 +37,14 @@ public class ContratServiceImpl implements IContratService {
     }
 
     @Override
+    public List<Contrat> findByClientName(String nom, String prenom) {
+        return contratRepository.findByReservation_Client_NomIgnoreCaseAndReservation_Client_PrenomIgnoreCase(
+                nom,
+                prenom
+        );
+    }
+
+    @Override
     public Contrat update(Long id, Contrat contrat) {
         Contrat existant = findById(id);
         if (contrat.getMontantTotal() != null && contrat.getMontantTotal().compareTo(BigDecimal.ZERO) < 0) {

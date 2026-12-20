@@ -1,17 +1,24 @@
 package tn.esprit.autoloc.service;
 
+import java.math.BigDecimal;
 import java.util.List;
+import java.util.Objects;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Agence;
+import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IAgenceRepository;
+import tn.esprit.autoloc.repository.IReservationRepository;
 
 @Service
 @RequiredArgsConstructor
 public class AgenceServiceImpl implements IAgenceService {
 
     private final IAgenceRepository agenceRepository;
+    private final IReservationRepository reservationRepository;
 
     @Override
     public Agence create(Agence agence) {
@@ -33,6 +40,26 @@ public class AgenceServiceImpl implements IAgenceService {
     @Override
     public List<Agence> findAll() {
         return agenceRepository.findAll();
+    }
+
+    @Override
+    public List<Agence> findAgenciesWithContractAmountAbove(BigDecimal montantMin) {
+        if (montantMin == null || montantMin.signum() < 0) {
+            throw new IllegalArgumentException("Le montant minimal doit être positif ou nul");
+        }
+        return reservationRepository
+                .findDistinctByAgenceIsNotNullAndContrat_MontantTotalGreaterThan(montantMin)
+                .stream()
+                .map(Reservation::getAgence)
+                .filter(Objects::nonNull)
+                .collect(Collectors.toMap(
+                        Agence::getIdAgence,
+                        Function.identity(),
+                        (first, ignored) -> first
+                ))
+                .values()
+                .stream()
+                .toList();
     }
 
     @Override

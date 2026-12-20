@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.service.IReservationService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -22,6 +23,19 @@ public class ReservationController {
     @Operation(summary = "Lister toutes les réservations")
     public List<Reservation> findAll() {
         return reservationService.findAll();
+    }
+
+    @GetMapping("/recherche-par-client-vehicule")
+    @Operation(summary = "Rechercher les réservations d'un client pour un véhicule entre deux dates")
+    public List<Reservation> findByClientVehicleAndEndDateRange(
+            @RequestParam Long clientId,
+            @RequestParam Long vehiculeId,
+            @RequestParam LocalDate dateDebut,
+            @RequestParam LocalDate dateFin
+    ) {
+        return reservationService.findByClientVehicleAndEndDateRange(
+                clientId, vehiculeId, dateDebut, dateFin
+        );
     }
 
     @GetMapping("/{id}")

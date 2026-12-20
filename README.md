@@ -56,6 +56,14 @@ Les contrôleurs exposent des routes pour les ressources suivantes :
 
 Selon la ressource, les routes permettent de consulter, créer, modifier ou supprimer des éléments. Les routes de détail utilisent généralement un identifiant, par exemple `GET /api/vehicules/{id}`.
 
+### Requêtes de l'Atelier 6
+
+| Besoin | Route |
+| --- | --- |
+| Contrats d'un client, recherchés par nom et prénom | `GET /api/contrats/recherche-par-client?nom=...&prenom=...` |
+| Réservations d'un client pour un véhicule, selon la date de fin et triées par date décroissante | `GET /api/reservations/recherche-par-client-vehicule?clientId=...&vehiculeId=...&dateDebut=YYYY-MM-DD&dateFin=YYYY-MM-DD` |
+| Agences ayant au moins un contrat dont le montant dépasse le seuil | `GET /api/agences/contrats/montant-superieur?montantMin=...` |
+
 La documentation interactive Swagger UI est disponible à l'adresse `http://localhost:8081/api/swagger-ui/index.html`.
 
 ## Modèle métier

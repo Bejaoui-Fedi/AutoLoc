@@ -7,6 +7,7 @@ public interface IContratService {
     Contrat create(Contrat contrat);
     Contrat findById(Long id);
     List<Contrat> findAll();
+    List<Contrat> findByClientName(String nom, String prenom);
     Contrat update(Long id, Contrat contrat);
     void deleteById(Long id);
 }

@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.service.IAgenceService;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -22,6 +23,12 @@ public class AgenceController {
     @Operation(summary = "Lister toutes les agences")
     public List<Agence> findAll() {
         return agenceService.findAll();
+    }
+
+    @GetMapping("/contrats/montant-superieur")
+    @Operation(summary = "Lister les agences ayant un contrat supérieur au montant indiqué")
+    public List<Agence> findAgenciesWithContractAmountAbove(@RequestParam BigDecimal montantMin) {
+        return agenceService.findAgenciesWithContractAmountAbove(montantMin);
     }
 
     @GetMapping("/{id}")
