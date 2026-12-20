@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Contrat;
 import tn.esprit.autoloc.service.IContratService;
+import tn.esprit.autoloc.dto.AgenceRevenueDTO;
 
 import java.util.List;
 
@@ -26,6 +27,18 @@ public class ContratController {
     @ApiResponse(responseCode = "200", description = "Liste récupérée avec succès")
     public List<Contrat> findAll() {
         return contratService.findAll();
+    }
+
+    @GetMapping("/chiffre-affaires-par-agence")
+    @Operation(summary = "Calculer le chiffre d'affaires des contrats par agence")
+    public List<AgenceRevenueDTO> calculateRevenueByAgency() {
+        return contratService.calculateRevenueByAgency();
+    }
+
+    @GetMapping("/echeance")
+    @Operation(summary = "Lister les contrats arrivant à échéance sous le nombre d'heures indiqué")
+    public List<Contrat> findEndingWithinHours(@RequestParam int heures) {
+        return contratService.findEndingWithinHours(heures);
     }
 
     @GetMapping("/{id}")

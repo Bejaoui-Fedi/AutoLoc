@@ -7,7 +7,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.service.IVehiculeService;
+import tn.esprit.autoloc.domain.CategorieVehicule;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -22,6 +24,19 @@ public class VehiculeController {
     @Operation(summary = "Lister tous les véhicules")
     public List<Vehicule> findAll() {
         return vehiculeService.findAll();
+    }
+
+    @GetMapping("/disponibles")
+    @Operation(summary = "Rechercher les véhicules disponibles par ville, catégorie et période")
+    public List<Vehicule> findAvailableByCityCategoryAndPeriod(
+            @RequestParam String ville,
+            @RequestParam CategorieVehicule categorie,
+            @RequestParam LocalDate dateDebut,
+            @RequestParam LocalDate dateFin
+    ) {
+        return vehiculeService.findAvailableByCityCategoryAndPeriod(
+                ville, categorie, dateDebut, dateFin
+        );
     }
 
     @GetMapping("/{id}")

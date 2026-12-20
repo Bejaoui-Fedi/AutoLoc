@@ -1,9 +1,11 @@
 package tn.esprit.autoloc.service;
 
 import java.util.List;
+import org.springframework.data.domain.PageRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Client;
+import tn.esprit.autoloc.dto.ClientReservationCountDTO;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IClientRepository;
 
@@ -34,6 +36,11 @@ public class ClientServiceImpl implements IClientService {
     @Override
     public List<Client> findAll() {
         return clientRepository.findAll();
+    }
+
+    @Override
+    public List<ClientReservationCountDTO> findTopClientsByReservationCount() {
+        return clientRepository.findClientsByReservationCount(PageRequest.of(0, 5));
     }
 
     @Override

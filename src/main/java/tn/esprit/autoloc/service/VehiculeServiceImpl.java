@@ -1,9 +1,14 @@
 package tn.esprit.autoloc.service;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
+import java.util.EnumSet;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import tn.esprit.autoloc.domain.CategorieVehicule;
+import tn.esprit.autoloc.domain.StatutReservation;
+import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IVehiculeRepository;
@@ -34,6 +39,26 @@ public class VehiculeServiceImpl implements IVehiculeService {
     @Override
     public List<Vehicule> findAll() {
         return vehiculeRepository.findAll();
+    }
+
+    @Override
+    public List<Vehicule> findAvailableByCityCategoryAndPeriod(
+            String ville, CategorieVehicule categorie, LocalDate dateDebut, LocalDate dateFin
+    ) {
+        if (ville == null || ville.isBlank() || categorie == null || dateDebut == null || dateFin == null) {
+            throw new IllegalArgumentException("La ville, la catégorie et les deux dates sont obligatoires");
+        }
+        if (dateFin.isBefore(dateDebut)) {
+            throw new IllegalArgumentException("La date de fin ne peut pas être antérieure à la date de début");
+        }
+        return vehiculeRepository.findAvailableByCityCategoryAndPeriod(
+                ville.trim(),
+                categorie,
+                dateDebut,
+                dateFin,
+                StatutVehicule.MAINTENANCE,
+                EnumSet.of(StatutReservation.EN_ATTENTE, StatutReservation.CONFIRMEE)
+        );
     }
 
     @Override

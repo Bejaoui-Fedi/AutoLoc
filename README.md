@@ -56,6 +56,17 @@ Les contrôleurs exposent des routes pour les ressources suivantes :
 
 Selon la ressource, les routes permettent de consulter, créer, modifier ou supprimer des éléments. Les routes de détail utilisent généralement un identifiant, par exemple `GET /api/vehicules/{id}`.
 
+### Requêtes de l'Atelier 7 (JPQL)
+
+| Besoin | Route |
+| --- | --- |
+| Véhicules libres selon la ville, la catégorie et les dates | `GET /api/vehicules/disponibles?ville=...&categorie=SUV&dateDebut=YYYY-MM-DD&dateFin=YYYY-MM-DD` |
+| Chiffre d'affaires des contrats, regroupé par agence | `GET /api/contrats/chiffre-affaires-par-agence` |
+| Contrats arrivant à échéance sous N heures | `GET /api/contrats/echeance?heures=48` |
+| Les cinq clients avec le plus de réservations | `GET /api/clients/top-reservations` |
+
+Les contrats utilisent actuellement `LocalDate` (sans heure). Pour la recherche d'échéance, leur date de fin est interprétée comme une échéance en fin de journée.
+
 La documentation interactive Swagger UI est disponible à l'adresse `http://localhost:8081/api/swagger-ui/index.html`.
 
 ## Modèle métier

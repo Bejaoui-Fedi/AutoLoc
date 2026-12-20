@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Client;
 import tn.esprit.autoloc.service.IClientService;
+import tn.esprit.autoloc.dto.ClientReservationCountDTO;
 
 import java.util.List;
 
@@ -22,6 +23,12 @@ public class ClientController {
     @Operation(summary = "Lister tous les clients")
     public List<Client> findAll() {
         return clientService.findAll();
+    }
+
+    @GetMapping("/top-reservations")
+    @Operation(summary = "Afficher les cinq clients ayant le plus de réservations")
+    public List<ClientReservationCountDTO> findTopClientsByReservationCount() {
+        return clientService.findTopClientsByReservationCount();
     }
 
     @GetMapping("/{id}")
