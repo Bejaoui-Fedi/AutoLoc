@@ -43,6 +43,7 @@ public class Contrat {
     private BigDecimal caution;
 
     // Association 1 Contrat -> N Paiements (Cascade ALL + orphanRemoval)[cite: 21, 22]
+    @Builder.Default
     @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<Paiement> paiements = new ArrayList<>();
 
