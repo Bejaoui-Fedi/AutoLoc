@@ -1,6 +1,8 @@
 package tn.esprit.autoloc.service;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -34,6 +36,20 @@ public class ContratServiceImpl implements IContratService {
     @Override
     public List<Contrat> findAll() {
         return contratRepository.findAll();
+    }
+
+    @Override
+    public List<Contrat> findEndingWithinHours(int hours) {
+        if (hours <= 0) {
+            throw new IllegalArgumentException("Le nombre d'heures doit être supérieur à zéro");
+        }
+        LocalDateTime now = LocalDateTime.now();
+        LocalDate today = now.toLocalDate();
+        LocalDate lastDueDate = now.plusHours(hours).toLocalDate().minusDays(1);
+        if (lastDueDate.isBefore(today)) {
+            return List.of();
+        }
+        return contratRepository.findByDateFinBetween(today, lastDueDate);
     }
 
     @Override

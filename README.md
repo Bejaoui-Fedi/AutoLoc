@@ -56,6 +56,13 @@ Les contrôleurs exposent des routes pour les ressources suivantes :
 
 Selon la ressource, les routes permettent de consulter, créer, modifier ou supprimer des éléments. Les routes de détail utilisent généralement un identifiant, par exemple `GET /api/vehicules/{id}`.
 
+### Atelier 8 — tâches planifiées
+
+- Tous les jours à 07:00, les contrats dont la date de fin tombe dans les prochaines 48 heures sont consignés dans les logs.
+- Tous les jours à 01:00, les réservations échues passent à `TERMINEE`; le véhicule ne repasse à `DISPONIBLE` que s'il n'a pas une autre réservation active ce jour-là.
+
+Les contrats et réservations utilisent des dates sans heure ; les dates de fin sont donc traitées à la granularité d'un jour. Les horaires cron suivent le fuseau horaire local de l'application.
+
 La documentation interactive Swagger UI est disponible à l'adresse `http://localhost:8081/api/swagger-ui/index.html`.
 
 ## Modèle métier
